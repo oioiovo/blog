@@ -1,13 +1,19 @@
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import rehypeHighlight from 'rehype-highlight'
 import { Mermaid } from './mermaid'
 import { getShortHash } from '@/lib/posts-utils'
+
+function languageOf(className: string) {
+  return /language-([\w+-]+)/.exec(className)?.[1] ?? ''
+}
 
 export function PostBody({ content }: { content: string }) {
   return (
     <div className="flex flex-col gap-5 text-base leading-loose">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={[[rehypeHighlight, { ignoreMissing: true }]]}
         components={{
           h2: ({ children }) => {
             const text = String(children)
@@ -48,7 +54,7 @@ export function PostBody({ content }: { content: string }) {
           pre: ({ children }) => {
             const codeEl = children as React.ReactElement<{ className?: string; children?: React.ReactNode }>
             const className = codeEl?.props?.className ?? ''
-            const lang = className.replace('language-', '')
+            const lang = languageOf(className)
             const code = String(codeEl?.props?.children ?? '')
 
             if (lang === 'mermaid') {
