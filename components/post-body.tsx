@@ -45,7 +45,7 @@ export function PostBody({ content }: { content: string }) {
               </h2>
             )
           },
-          p: ({ children }) => <p className="text-pretty">{children}</p>,
+          p: ({ children }) => <p className="text-pretty indent-[2em]">{children}</p>,
           a: ({ children, href }) => {
             // 站外链接新开标签页，站内锚点/相对路径保持当前页
             const external = typeof href === 'string' && /^https?:\/\//.test(href)
@@ -82,7 +82,7 @@ export function PostBody({ content }: { content: string }) {
           ul: ({ children }) => <ul className="list-disc pl-6 my-2 flex flex-col gap-1">{children}</ul>,
           ol: ({ children }) => <ol className="list-decimal pl-6 my-2 flex flex-col gap-1">{children}</ol>,
           blockquote: ({ children }) => (
-            <blockquote className="my-2 border-l-2 border-accent py-1 pl-5 text-lg font-medium text-balance">
+            <blockquote className="my-2 border-l-2 border-accent py-1 pl-5 text-lg font-medium text-balance [&_p]:indent-0">
               {children}
             </blockquote>
           ),
