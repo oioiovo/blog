@@ -9,7 +9,7 @@
 - **文章格式**：Markdown + frontmatter，图表用 Mermaid
 - **样式**：Tailwind CSS 4（oklch 配色），正文自托管思源黑体
 - **阅读体验**：代码高亮（rehype-highlight）、图片灯箱、站内搜索、右侧目录
-- **后台管理**：Flutter 3 桌面端（Windows / macOS / Linux）
+- **后台管理**：[blog-tool](https://github.com/oioiovo/blog-tool) 桌面应用（Windows / macOS / Linux）
 
 ## 项目结构
 
@@ -34,11 +34,8 @@
 ├── scripts/
 │   ├── new-post.mjs         # 命令行新建文章
 │   └── gen-apple-icon.mjs   # 由 icon.svg 生成 apple-icon.png
-├── desktop/                 # 桌面管理端（Flutter）
-│   └── lib/src/             # 文章树、编辑器、站点配置、git 发布
 └── .github/workflows/
-    ├── deploy.yml           # 站点构建与 Pages 部署
-    └── build-desktop.yml    # 桌面端 macOS / Windows 矩阵构建
+    └── deploy.yml           # 站点构建与 Pages 部署
 ```
 
 ## 文章格式
@@ -75,29 +72,9 @@ pnpm build        # 静态导出到 out/
 
 ## 桌面管理工具
 
-Flutter 桌面端用于管理文章和站点配置，直接读写本仓库文件，发布时调用 `git`：
+桌面管理工具已迁至 [oioiovo/blog-tool](https://github.com/oioiovo/blog-tool)。启动应用后选择本仓库根目录，或将环境变量 `BLOG_REPO` 指向该目录。
 
-```bash
-cd desktop
-flutter pub get
-flutter run -d windows   # 或 macos / linux
-```
-
-release 编译与产物：
-
-```bash
-cd desktop
-flutter build windows --release   # 或 flutter build macos --release
-```
-
-- Windows：`desktop/build/windows/x64/runner/Release/`
-- macOS：`desktop/build/macos/Build/Products/Release/Blog Admin.app`
-
-编辑器里的「分类 dir」写入 frontmatter，文件本身始终留在树中所在目录；拖拽只移动文件，不改分类。
-
-仓库定位顺序：环境变量 `BLOG_REPO` → 上次选择的目录（`~/.blog_admin.json`）→ 当前目录向上查找 → 可执行文件向上查找；都失败时可在界面里手动选择仓库根目录。
-
-打 `v*` tag 会触发 [build-desktop.yml](.github/workflows/build-desktop.yml) 的 macOS / Windows 矩阵构建。
+工具支持本地版本、跨设备草稿和选择性发布。推送至本仓库的 `main` 分支会触发 GitHub Pages 部署。公开仓库的 `drafts` 分支也公开可见。
 
 ## License
 
