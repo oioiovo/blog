@@ -46,9 +46,19 @@ export function PostBody({ content }: { content: string }) {
             )
           },
           p: ({ children }) => <p className="text-pretty">{children}</p>,
-          a: ({ children, href }) => (
-            <a href={href} className="text-primary underline underline-offset-2 hover:opacity-80">{children}</a>
-          ),
+          a: ({ children, href }) => {
+            // 站外链接新开标签页，站内锚点/相对路径保持当前页
+            const external = typeof href === 'string' && /^https?:\/\//.test(href)
+            return (
+              <a
+                href={href}
+                className="text-primary underline underline-offset-2 hover:opacity-80"
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {children}
+              </a>
+            )
+          },
           // 内容里的图片写 /images/...，部署到子路径时由这里补 basePath
           // eslint-disable-next-line @next/next/no-img-element
           img: ({ src, alt }) => (
