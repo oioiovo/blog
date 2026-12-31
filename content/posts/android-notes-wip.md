@@ -37,7 +37,7 @@ TODO
 
 Android 在Java层提供了一种消息处理机制，即Handler/Looper。该机制用于在一个线程中循环获取Message、并进行异步处理。
 
-![image](/blog/images/posts/android-notes-wip/001-331398bc.png)
+![image](/images/posts/android-notes-wip/001-331398bc.png)
 
 ### **基本使用**
 
@@ -48,7 +48,7 @@ Android 在Java层提供了一种消息处理机制，即Handler/Looper。该机
 
 #### **Message**
 
-![image](/blog/images/posts/android-notes-wip/002-dadb8ee9.png)
+![image](/images/posts/android-notes-wip/002-dadb8ee9.png)
 
 Message对象，也即消息。可以携带参数（包括一个int型的what，两个int arg1 arg2和一个Object obj），此外Message对象还是一个链表，Message对象之间通过next进行链接。
 
@@ -61,7 +61,7 @@ Message对象，也即消息。可以携带参数（包括一个int型的what，
 
 #### **MessageQueue**
 
-![image](/blog/images/posts/android-notes-wip/003-b79e470d.png)
+![image](/images/posts/android-notes-wip/003-b79e470d.png)
 
 MessageQueue是一个消息Message（本身是一个无界LinkedList）的管理类，负责Message入队、出队、阻塞唤醒等操作。它按时序将消息插入队列，最小的时间戳将会被首先处理。handler.sendMessage()主要工作就是将需要发送的消息放入该队列中，供Looper使用
 
@@ -116,7 +116,7 @@ nativePollOnce之后，首先会判断消息头是否是一个Barrier，如果�
 
 #### **Handler**
 
-![image](/blog/images/posts/android-notes-wip/004-fcb6cd87.png)
+![image](/images/posts/android-notes-wip/004-fcb6cd87.png)
 
 Handler定义了一些和消息的发送、删除、处理相关的方法。对于消息的发送，主要分为send*、post*两种，前者用于发送在子类实现的handleMessage中处理的方法，后者用于发送一个带Runable回调的方法。
 
@@ -214,7 +214,7 @@ ZygoteInit，顾名思义，其工作内容就是完成Zygote的初始化。首�
 
 其大致流程可用下图表示
 
-![image](/blog/images/posts/android-notes-wip/005-df57dee3.png)
+![image](/images/posts/android-notes-wip/005-df57dee3.png)
 
 ## **SystemServer：TODO**
 
@@ -294,7 +294,7 @@ MediaPlayer会占用系统资源，在使用完毕后，请及时释放
 
 #### **状态图**
 
-![image](/blog/images/posts/android-notes-wip/006-6d4e33d5.png)
+![image](/images/posts/android-notes-wip/006-6d4e33d5.png)
 
 #### **使用注意事项**
 
@@ -431,7 +431,7 @@ MediaRecorder是Android提供的一组捕获、保存音视频的API。
 
 **状态图**
 
-![image](/blog/images/posts/android-notes-wip/007-63f4120b.gif)
+![image](/images/posts/android-notes-wip/007-63f4120b.gif)
 
 **源码分析**
 
@@ -540,7 +540,7 @@ Stream 模式
 
 流模式下，通过write一次次把音频数据写到AudioTrack中，这种平时通过write系统调用往文件中写数据类似，但这种工作方式每次都需要把数据从用户提供得Buffer中拷贝到AudioTrack内部的Buffer中，在一定程度上会使引入延时。这种模式适合用于音频对内存需求较大的场景，例如长音频或者高采样音频。
 
-![image](/blog/images/posts/android-notes-wip/008-64cefeeb.png)
+![image](/images/posts/android-notes-wip/008-64cefeeb.png)
 
 AudioTrack、AudioFlinger、AudioPolicyService关系
 
@@ -580,7 +580,7 @@ set中主要是做一些AudioTrack参数的初始化，之后创建一个AudioTr
 
 为了解决多个应用同时播放音频时对用户造成的困扰，Android引入了音频焦点。这是一种合作模式，是一种音频准则。从Android 12开始，音频焦点由系统管理。当另一个应用程序请求音频焦点时，系统会强制一个应用程序的音频播放淡出。此外，当有来电时，系统也会将音频播放静音。
 
-![image](/blog/images/posts/android-notes-wip/009-495805ea.png)
+![image](/images/posts/android-notes-wip/009-495805ea.png)
 
 **基本使用**
 
@@ -598,7 +598,7 @@ set中主要是做一些AudioTrack参数的初始化，之后创建一个AudioTr
 
 **源码分析**
 
-![image](/blog/images/posts/android-notes-wip/010-57ee6e6f.png)
+![image](/images/posts/android-notes-wip/010-57ee6e6f.png)
 
 应用请求音频焦点需要通过requestAudioFocus(AudioFocusRequest *focusRequest*)完成，并传入一个AudioFocusRequest参数。之后调用requestAudioFocus(focusRequest, null */* no AudioPolicy*/*)。在该方法中，首先是在mAudioFocusIdListenerMap中保存此次请求的FocusRequestInfo，后续焦点状态改变，mAudioFocusDispatcher调用OnAudioFocusChangeListener时，将根据相应的clientId找到对应的监听器。
 
@@ -664,7 +664,7 @@ MediaCoedc 是Android 提供的一套编解码API。
 
 **状态定义**
 
-![image](/blog/images/posts/android-notes-wip/011-2d416530.png)
+![image](/images/posts/android-notes-wip/011-2d416530.png)
 
 | Java enum State {<br>UNINITIALIZED, // 0<br>INITIALIZING,  // 1<br>INITIALIZED,   // 2<br>CONFIGURING,   // 3<br>CONFIGURED,    // 4<br>STARTING,      // 5<br>STARTED,       // 6<br>FLUSHING,      // 7<br>FLUSHED,       // 8<br>STOPPING,      // 9<br>RELEASING,     // 10<br>}; |
 | --- |
@@ -673,7 +673,7 @@ MediaCoedc 是Android 提供的一套编解码API。
 
 **音量调节流程**
 
-![image](/blog/images/posts/android-notes-wip/012-aadd5d2b.png)
+![image](/images/posts/android-notes-wip/012-aadd5d2b.png)
 
 **音频系统核心 AudioFlinger TODO**
 
@@ -697,7 +697,7 @@ MediaCoedc 是Android 提供的一套编解码API。
 
 虽然这里都叫铃声，但其实系统对铃声做了区分，如下图铃声部分所示，铃声其实分为来电铃声、通知铃声和闹钟铃声这几类。当设置启动SoundPicker的Activity时，会通过intent携带铃声的type信息，后续将更具这个type，到相应的MediaStore中去查询相应的铃声资源。
 
-![image](/blog/images/posts/android-notes-wip/013-965a98f9.jpeg)
+![image](/images/posts/android-notes-wip/013-965a98f9.jpeg)
 
 在启动这个Activity后，onCreate中首先创建RingtoneManager，并通过RingtoneManager查询到对应类型的铃声资源。
 
@@ -839,41 +839,41 @@ Android 中，你所看见的界面都是由一个个View组成。
 
 **View 的继承关系**
 
-![image](/blog/images/posts/android-notes-wip/014-46271bfb.jpeg)
+![image](/images/posts/android-notes-wip/014-46271bfb.jpeg)
 
 **View的绘制流程**
 
 当某个View有变化，需要重新绘制时，就会去调用Vew的invalitate()方法。
 
-![image](/blog/images/posts/android-notes-wip/015-0cc57479.png)
+![image](/images/posts/android-notes-wip/015-0cc57479.png)
 
 在invalidateInternal中会调用其父视图（ViewParent）的invalidateChild
 
-![image](/blog/images/posts/android-notes-wip/016-0218a305.png)
+![image](/images/posts/android-notes-wip/016-0218a305.png)
 
 子View的mParent只有两种可能，一种是ViewGroup的实现类，一种是ViewRootImpl实例。当父视图是ViewGroup时，由于目前基本是使用硬件加速，所以会调用onDescendantInvalidated
 
-![image](/blog/images/posts/android-notes-wip/017-4cb9daba.png)
+![image](/images/posts/android-notes-wip/017-4cb9daba.png)
 
 ViewGroup的onDescentdantInvalidated，除了会设置一些标志位以外，只会接着去调用父视图的这个方法，最终会委托到ViewRootImpl的onDescendantInvalidated中，ViewGroup之后会调用自己的invalidate
 
-![image](/blog/images/posts/android-notes-wip/018-e5587554.png)
+![image](/images/posts/android-notes-wip/018-e5587554.png)
 
 经过重重险阻，我们终于见到了和View绘制有关的scheduleTraversals（QAQ），在这里面将调用Choreographer的postCallback，传递给它一个保护doTraversal的回调方法，这个方法将在下一帧被调用
 
-![image](/blog/images/posts/android-notes-wip/019-cbe46b60.png)
+![image](/images/posts/android-notes-wip/019-cbe46b60.png)
 
-![image](/blog/images/posts/android-notes-wip/020-a8ec330f.png)
+![image](/images/posts/android-notes-wip/020-a8ec330f.png)
 
 doTraversal在去执行performTraversals，到这里，我们的绘制流程终于正式开始。performTraversals
 
 的内容有点多，这里只简要的看下我们需要关注的。
 
-![image](/blog/images/posts/android-notes-wip/021-99d6cc28.png)
+![image](/images/posts/android-notes-wip/021-99d6cc28.png)
 
-![image](/blog/images/posts/android-notes-wip/022-335de8d8.png)
+![image](/images/posts/android-notes-wip/022-335de8d8.png)
 
-![image](/blog/images/posts/android-notes-wip/023-2c0672c0.png)
+![image](/images/posts/android-notes-wip/023-2c0672c0.png)
 
 performTraversals会依次去执行测量，布局和绘制三个流程。
 
@@ -881,7 +881,7 @@ performTraversals会依次去执行测量，布局和绘制三个流程。
 
 在performDraw中，先会调用ViewRootImpl的draw，根据是否开启了硬件绘制，决定不同的流程。这里先只关注软件绘制，在软件绘制中，会获取一个Canvas，给View调用其draw，之后依次绘制背景、内容、子View等。
 
-![image](/blog/images/posts/android-notes-wip/024-ff526f14.png)
+![image](/images/posts/android-notes-wip/024-ff526f14.png)
 
 **IMS模块**
 

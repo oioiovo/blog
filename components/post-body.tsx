@@ -2,30 +2,44 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import { Mermaid } from './mermaid'
+import { ArticleLightbox } from './article-lightbox'
 import { getShortHash } from '@/lib/posts-utils'
 
 function languageOf(className: string) {
   return /language-([\w+-]+)/.exec(className)?.[1] ?? ''
 }
 
+/** Flatten rendered heading children back to plain text so the id matches the TOC */
+function toText(node: React.ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(toText).join('')
+  if (node && typeof node === 'object' && 'props' in node) {
+    const props = (node as { props: { children?: React.ReactNode; alt?: string } }).props
+    return toText(props.children) || props.alt || ''
+  }
+  return ''
+}
+
 export function PostBody({ content }: { content: string }) {
   return (
     <div className="flex flex-col gap-5 text-base leading-loose">
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[[rehypeHighlight, { ignoreMissing: true }]]}
-        components={{
+      <ArticleLightbox>
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          rehypePlugins={[[rehypeHighlight, { ignoreMissing: true }]]}
+          components={{
           h2: ({ children }) => {
-            const text = String(children)
-            const id = getShortHash(text)
+            const id = getShortHash(toText(children))
             return (
               <h2 id={id} className="group mt-6 scroll-mt-20 text-xl font-semibold tracking-tight">
-                <a href={`#${id}`} className="flex items-baseline gap-2">
-                  <span aria-hidden="true" className="font-mono text-sm text-primary/60 group-hover:text-primary">
-                    {'##'}
-                  </span>
-                  {children}
+                <a
+                  href={`#${id}`}
+                  aria-label="本节锚点"
+                  className="mr-2 font-mono text-sm font-normal text-primary/60 no-underline transition-colors hover:text-primary"
+                >
+                  {'##'}
                 </a>
+                {children}
               </h2>
             )
           },
@@ -33,9 +47,26 @@ export function PostBody({ content }: { content: string }) {
           a: ({ children, href }) => (
             <a href={href} className="text-primary underline underline-offset-2 hover:opacity-80">{children}</a>
           ),
-          inlineCode: ({ children }) => (
-            <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em]">{children}</code>
+          // 内容里的图片写 /images/...，部署到子路径时由这里补 basePath
+          // eslint-disable-next-line @next/next/no-img-element
+          img: ({ src, alt }) => (
+            <img
+              src={typeof src === 'string' && src.startsWith('/') ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${src}` : src}
+              alt={alt ?? ''}
+              data-zoomable
+              role="button"
+              tabIndex={0}
+              className="mx-auto my-2 block h-auto max-w-full cursor-zoom-in rounded-lg border border-border transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            />
           ),
+          code: ({ className, children }) => {
+            // 行内代码：无语言标记且内容不含换行；其余交给 pre 处理
+            const isInline = !className && typeof children === 'string' && !children.includes('\n')
+            if (isInline) {
+              return <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em]">{children}</code>
+            }
+            return <code className={className}>{children}</code>
+          },
           ul: ({ children }) => <ul className="list-disc pl-6 my-2 flex flex-col gap-1">{children}</ul>,
           ol: ({ children }) => <ol className="list-decimal pl-6 my-2 flex flex-col gap-1">{children}</ol>,
           blockquote: ({ children }) => (
@@ -70,10 +101,11 @@ export function PostBody({ content }: { content: string }) {
               </figure>
             )
           },
-        }}
-      >
-        {content}
-      </ReactMarkdown>
+          }}
+        >
+          {content}
+        </ReactMarkdown>
+      </ArticleLightbox>
     </div>
   )
 }

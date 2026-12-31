@@ -247,3 +247,20 @@ code.hljs {
 .tree-dir:not([open]) > summary .tree-folder-open {
   display: none;
 }
+
+/* 隐藏滚动条，保留滚动能力（文章目录栏） */
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 存在左侧目录栏时，页脚避让同样的宽度，保持与正文列对齐 */
+@media (min-width: 64rem) {
+  body:has([data-rail]) footer {
+    padding-left: 24rem;
+  }
+}

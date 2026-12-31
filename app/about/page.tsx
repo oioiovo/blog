@@ -20,7 +20,7 @@ export default function AboutPage() {
   const { content } = matter(raw)
 
   return (
-    <div className="flex flex-col gap-16">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-5 py-12 md:px-8 md:py-16">
       <header className="flex flex-col gap-6">
         <p className="font-mono text-xs text-muted-foreground">
           <span className="text-primary">{'$ '}</span>

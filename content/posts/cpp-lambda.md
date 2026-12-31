@@ -10,7 +10,7 @@ Lambda表达式（也称为匿名函数）在C++中是一种轻量级的、内�
 
 ## 定义
 
-![image](/blog/images/posts/cpp-lambda/001-2a44e97d.png)
+![image](/images/posts/cpp-lambda/001-2a44e97d.png)
 
 **上图是闭包的主要组成结构：**
 

@@ -12,7 +12,7 @@ Android的动画系统，其实现于一个叫做Choreographer的东西紧密相
 
 在了解Android的动画系统前需要先了解下WMS的WindowContainer的层级结构以及其含义
 
-![image](/blog/images/posts/android-animation-system/001-9b24b3f9.webp)
+![image](/images/posts/android-animation-system/001-9b24b3f9.webp)
 
 ### 动画的分类
 
@@ -343,7 +343,7 @@ void startAnimation(Transaction t, AnimationAdapter anim, boolean hidden,
 
 在LocalAnimationAdapter中，其实是借助SurfaceAnimationRunner将需要执行的动画，放入PendingAnimations，提交给Choreographer相应的帧回调，来实现动画。
 
-![image](/blog/images/posts/android-animation-system/002-f3a99cf5.png)
+![image](/images/posts/android-animation-system/002-f3a99cf5.png)
 
 需要补充的一点，这里SurfaceAnimationRunner是WMS的一个成员变量，专门用于执行Surface动画，且不需要持有WMS大锁。每一个窗口都可以通过startAnimation将需要执行的动画放入PendingsAnimations，以待后续执行。随后，SurfaceAnimationRunner将向Choreographer提交一个startAnimations的回调，当下一帧到来时，Choreographer会调用该回调启动动画。
 

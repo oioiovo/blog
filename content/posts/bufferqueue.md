@@ -10,7 +10,7 @@ BufferQueue是Android用来在不同生产端和消费端之间传输图形缓�
 
 ## 状态图
 
-![image](/blog/images/posts/bufferqueue/001-eda2d1a4.svg)
+![image](/images/posts/bufferqueue/001-eda2d1a4.svg)
 
 ## [BufferQueueCore](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/native/libs/gui/include/gui/BufferQueueCore.h;drc=61197364367c9e404c7da6900658f1b16c42d0da;bpv=1;bpt=1;l=54?gsn=BufferQueueCore&gs=KYTHE%3A%2F%2Fkythe%3A%2F%2Fandroid.googlesource.com%2Fplatform%2Fsuperproject%2Fmain%2F%2Fmain%3Flang%3Dc%252B%252B%3Fpath%3Dframeworks%2Fnative%2Flibs%2Fgui%2Finclude%2Fgui%2FBufferQueueCore.h%23BufferQueueCore%253Aandroid%2523c%2523oF3E%2524Ptlv6F)
 

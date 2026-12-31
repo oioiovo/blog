@@ -10,7 +10,7 @@ Android 中，你所看见的界面都是有一个个View组成。
 
 ## View 的继承关系
 
-![image](/blog/images/posts/android-view-system/001-77c81dab.jpeg)
+![image](/images/posts/android-view-system/001-77c81dab.jpeg)
 
 ## View的绘制流程
 

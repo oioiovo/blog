@@ -365,13 +365,13 @@ Android 系统层RootWindowContainer有个全局配置存放在mFullConfiguratio
 
 在 `ConfigurationContainer.java` 的底层逻辑中，它们的计算关系可以简化为：
 
-![image](/blog/images/posts/android-configuration/001-3df05345.svg)
+![image](/images/posts/android-configuration/001-3df05345.svg)
 
-![image](/blog/images/posts/android-configuration/002-63d39c36.svg)
+![image](/images/posts/android-configuration/002-63d39c36.svg)
 
-![image](/blog/images/posts/android-configuration/003-43371cad.svg)
+![image](/images/posts/android-configuration/003-43371cad.svg)
 
-*(注：*![image](/blog/images/posts/android-configuration/004-40acdcad.svg)*表示 Configuration 的合并操作，即*`Configuration.updateFrom()`*)样*
+*(注：*![image](/images/posts/android-configuration/004-40acdcad.svg)*表示 Configuration 的合并操作，即*`Configuration.updateFrom()`*)样*
 
 #### 为什么设计得这么复杂？
 

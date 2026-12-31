@@ -14,6 +14,19 @@ export function getReadingMinutes(content: string): number {
 
 export type TocHeading = { id: string; text: string }
 
+/** Strip inline Markdown so the text matches what actually renders (and hashes stably) */
+export function toPlainText(text: string): string {
+  return text
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')
+    .replace(/~~(.*?)~~/g, '$1')
+    .replace(/\\([\\`*_{}\[\]()#+\-.!])/g, '$1')
+    .trim()
+}
+
 /** Extract h2 headings from markdown content for TOC */
 export function extractToc(content: string): TocHeading[] {
   const headings: TocHeading[] = []
@@ -24,7 +37,7 @@ export function extractToc(content: string): TocHeading[] {
     if (inCodeBlock) continue
     const match = line.match(/^##\s+(.+)$/)
     if (match) {
-      const text = match[1].trim()
+      const text = toPlainText(match[1])
       headings.push({ id: getShortHash(text), text })
     }
   }

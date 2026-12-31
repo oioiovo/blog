@@ -49,7 +49,7 @@ function TocList({ items, activeId }: { items: TocItem[]; activeId: string | nul
               href={`#${item.id}`}
               aria-current={active ? 'location' : undefined}
               className={cn(
-                '-ml-px flex gap-3 border-l-2 py-1.5 pl-4 leading-relaxed transition-colors',
+                '-ml-px flex min-w-0 gap-3 border-l-2 py-1.5 pl-4 leading-relaxed transition-colors',
                 active
                   ? 'border-primary text-primary'
                   : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground',
@@ -58,7 +58,7 @@ function TocList({ items, activeId }: { items: TocItem[]; activeId: string | nul
               <span aria-hidden="true" className="font-mono text-xs leading-6 opacity-70">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="text-pretty">{item.text}</span>
+              <span className="min-w-0 break-words text-pretty">{item.text}</span>
             </a>
           </li>
         )

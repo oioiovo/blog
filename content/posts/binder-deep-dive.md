@@ -29,7 +29,7 @@ flowchart TB
         AIDL[AIDL Stub / Proxy]
         Libbinder[libbinder C++ / Binder.java]
     end
-    Kernel[/dev/binder Driver]
+    Kernel["/dev/binder Driver"]
     ServiceProc[System / Vendor Service Process]
 
     App --> AIDL --> Libbinder
@@ -49,7 +49,7 @@ flowchart TB
 
 类关系 (C++)
 
-![image](/blog/images/posts/binder-deep-dive/001-13655147.svg)
+![image](/images/posts/binder-deep-dive/001-13655147.svg)
 
 核心流程
 
@@ -101,7 +101,7 @@ sequenceDiagram
 
 ### 4. 远程方法调用
 
-![image](/blog/images/posts/binder-deep-dive/002-feccdc96.svg)
+![image](/images/posts/binder-deep-dive/002-feccdc96.svg)
 
 要点：
 
@@ -169,7 +169,7 @@ sequenceDiagram
 
 时序图：onTransact 调用栈
 
-![image](/blog/images/posts/binder-deep-dive/003-34cb4971.svg)
+![image](/images/posts/binder-deep-dive/003-34cb4971.svg)
 
 Java 层桥接
 
@@ -206,7 +206,7 @@ flowchart LR
     Caller[Client Thread]
     Parceller[Parcel Marshalling]
     ITS[IPCThreadState::transact]
-    Driver[/dev/binder]
+    Driver["/dev/binder"]
     ServerITS[Server IPCThreadState]
     Stub[BBinder::onTransact]
     Reply[Reply Parcel]

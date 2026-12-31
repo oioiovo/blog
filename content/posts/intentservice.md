@@ -23,7 +23,7 @@ Android Service子类，用于方便的处理后台任务。**自Android 11 / AP
 
 ### 流程图
 
-![image](/blog/images/posts/intentservice/001-c2f9246e.svg)
+![image](/images/posts/intentservice/001-c2f9246e.svg)
 
 ### 使用示例：
 
