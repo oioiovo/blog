@@ -69,7 +69,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 <span>{`约 ${getReadingMinutes(post.content)} 分钟阅读`}</span>
               </div>
               <h1 className="text-3xl font-semibold leading-tight tracking-tight text-balance md:text-4xl">{post.title}</h1>
-              <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{post.summary}</p>
               <ul className="flex flex-wrap gap-2 font-mono text-xs">
                 {post.tags.map((tag) => (
                   <li key={tag}>
