@@ -23,23 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'zh_CN',
   },
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  // 图标走 app/icon.svg 与 app/apple-icon.png 文件约定，Next 会自动带上 basePath
 }
 
 export const viewport: Viewport = {
