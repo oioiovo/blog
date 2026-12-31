@@ -3,7 +3,7 @@ import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import { Mermaid } from './mermaid'
 import { ArticleLightbox } from './article-lightbox'
-import { getShortHash } from '@/lib/posts-utils'
+import { dedupeId, getShortHash } from '@/lib/posts-utils'
 
 function languageOf(className: string) {
   return /language-([\w+-]+)/.exec(className)?.[1] ?? ''
@@ -21,6 +21,8 @@ function toText(node: React.ReactNode): string {
 }
 
 export function PostBody({ content }: { content: string }) {
+  // 同标题重复出现时按顺序加后缀，保证与 extractToc 生成的 id 一致
+  const headingIds = new Map<string, number>()
   return (
     <div className="flex flex-col gap-5 text-base leading-loose">
       <ArticleLightbox>
@@ -29,7 +31,7 @@ export function PostBody({ content }: { content: string }) {
           rehypePlugins={[[rehypeHighlight, { ignoreMissing: true }]]}
           components={{
           h2: ({ children }) => {
-            const id = getShortHash(toText(children))
+            const id = dedupeId(getShortHash(toText(children)), headingIds)
             return (
               <h2 id={id} className="group mt-6 scroll-mt-20 text-xl font-semibold tracking-tight">
                 <a

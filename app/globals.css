@@ -258,9 +258,14 @@ code.hljs {
   }
 }
 
-/* 存在左侧目录栏时，页脚避让同样的宽度，保持与正文列对齐 */
+/* 存在左侧目录栏时，页脚左对齐到正文列，宽度避让并取消居中 */
 @media (min-width: 64rem) {
   body:has([data-rail]) footer {
     padding-left: 24rem;
+  }
+
+  body:has([data-rail]) footer > div {
+    margin-inline: 0;
+    padding-inline-start: 2rem;
   }
 }

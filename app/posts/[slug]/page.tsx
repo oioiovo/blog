@@ -53,7 +53,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </aside>
 
       <div className="min-w-0 flex-1 px-5 py-12 md:px-8 md:py-16">
-        <div className="grid w-full gap-10 xl:grid-cols-[minmax(0,1fr)_200px] xl:items-start">
+        <div className="grid w-full gap-10 xl:grid-cols-[minmax(0,1fr)_16rem] xl:items-start">
           <article className="min-w-0">
             <header className="flex flex-col gap-5">
               <Link

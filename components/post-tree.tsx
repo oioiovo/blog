@@ -90,8 +90,8 @@ function FileNode({ post }: { post: Post }) {
           className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
           aria-hidden="true"
         />
-        <span className="min-w-0 flex-1 break-words text-foreground/90 transition-colors group-hover:text-primary">
-          {`${post.slug}.md`}
+        <span className="min-w-0 flex-1 break-words font-sans text-foreground/90 transition-colors group-hover:text-primary">
+          {post.title}
         </span>
         <time dateTime={post.date} className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
           {post.date}

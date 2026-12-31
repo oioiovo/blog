@@ -27,9 +27,17 @@ export function toPlainText(text: string): string {
     .trim()
 }
 
+/** Make repeated heading ids unique: same text → -1, -2 … */
+export function dedupeId(id: string, counts: Map<string, number>): string {
+  const seen = counts.get(id) ?? 0
+  counts.set(id, seen + 1)
+  return seen === 0 ? id : `${id}-${seen}`
+}
+
 /** Extract h2 headings from markdown content for TOC */
 export function extractToc(content: string): TocHeading[] {
   const headings: TocHeading[] = []
+  const counts = new Map<string, number>()
   const lines = content.split('\n')
   let inCodeBlock = false
   for (const line of lines) {
@@ -38,7 +46,7 @@ export function extractToc(content: string): TocHeading[] {
     const match = line.match(/^##\s+(.+)$/)
     if (match) {
       const text = toPlainText(match[1])
-      headings.push({ id: getShortHash(text), text })
+      headings.push({ id: dedupeId(getShortHash(text), counts), text })
     }
   }
   return headings
