@@ -24,7 +24,7 @@ export function PostBody({ content }: { content: string }) {
   // 同标题重复出现时按顺序加后缀，保证与 extractToc 生成的 id 一致
   const headingIds = new Map<string, number>()
   return (
-    <div className="flex flex-col gap-5 text-base leading-loose">
+    <div className="flex flex-col gap-5 font-reading text-[16.5px] leading-[1.85]">
       <ArticleLightbox>
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
