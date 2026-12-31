@@ -1,12 +1,16 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import '@fontsource/noto-sans-sc/400.css';
+@import '@fontsource/noto-sans-sc/600.css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --font-sans: var(--font-geist), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono: var(--font-jetbrains), 'SFMono-Regular', Menlo, monospace;
+  /* 正文用思源黑体，自托管并按 unicode-range 切片，浏览器只下载页面用到的分片 */
+  --font-reading: 'Noto Sans SC', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', sans-serif;
 
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -55,6 +59,17 @@
   --ring: oklch(0.47 0.16 258);
   --grid: oklch(0.47 0.16 258 / 0.09);
   --radius: 0.5rem;
+  --hl-keyword: #d73a49;
+  --hl-title: #6f42c1;
+  --hl-attr: #005cc5;
+  --hl-string: #032f62;
+  --hl-builtin: #e36209;
+  --hl-comment: #6a737d;
+  --hl-name: #22863a;
+  --hl-bullet: #735c0f;
+  --hl-addition-bg: #f0fff4;
+  --hl-deletion: #b31d28;
+  --hl-deletion-bg: #ffeef0;
 }
 
 .dark {
@@ -78,6 +93,17 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.74 0.12 255);
   --grid: oklch(0.74 0.12 255 / 0.07);
+  --hl-keyword: #ff7b72;
+  --hl-title: #d2a8ff;
+  --hl-attr: #79c0ff;
+  --hl-string: #a5d6ff;
+  --hl-builtin: #ffa657;
+  --hl-comment: #8b949e;
+  --hl-name: #7ee787;
+  --hl-bullet: #e3b341;
+  --hl-addition-bg: #033a16;
+  --hl-deletion: #ffa198;
+  --hl-deletion-bg: #67060c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -102,7 +128,104 @@
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.74 0.12 255);
     --grid: oklch(0.74 0.12 255 / 0.07);
+    --hl-keyword: #ff7b72;
+    --hl-title: #d2a8ff;
+    --hl-attr: #79c0ff;
+    --hl-string: #a5d6ff;
+    --hl-builtin: #ffa657;
+    --hl-comment: #8b949e;
+    --hl-name: #7ee787;
+    --hl-bullet: #e3b341;
+    --hl-addition-bg: #033a16;
+    --hl-deletion: #ffa198;
+    --hl-deletion-bg: #67060c;
   }
+}
+
+code.hljs {
+  background: transparent;
+  color: inherit;
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  color: var(--hl-keyword);
+}
+
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  color: var(--hl-title);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id,
+.hljs-variable {
+  color: var(--hl-attr);
+}
+
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  color: var(--hl-string);
+}
+
+.hljs-built_in,
+.hljs-symbol {
+  color: var(--hl-builtin);
+}
+
+.hljs-code,
+.hljs-comment,
+.hljs-formula {
+  color: var(--hl-comment);
+}
+
+.hljs-name,
+.hljs-quote,
+.hljs-selector-pseudo,
+.hljs-selector-tag {
+  color: var(--hl-name);
+}
+
+.hljs-section {
+  color: var(--hl-attr);
+  font-weight: 700;
+}
+
+.hljs-bullet {
+  color: var(--hl-bullet);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 700;
+}
+
+.hljs-addition {
+  color: var(--hl-name);
+  background-color: var(--hl-addition-bg);
+}
+
+.hljs-deletion {
+  color: var(--hl-deletion);
+  background-color: var(--hl-deletion-bg);
 }
 
 @layer base {
@@ -127,4 +250,26 @@
 .tree-dir[open] > summary .tree-folder-closed,
 .tree-dir:not([open]) > summary .tree-folder-open {
   display: none;
+}
+
+/* 隐藏滚动条，保留滚动能力（文章目录栏） */
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 存在左侧目录栏时，页脚左对齐到正文列，宽度避让并取消居中 */
+@media (min-width: 64rem) {
+  body:has([data-rail]) footer {
+    padding-left: 24rem;
+  }
+
+  body:has([data-rail]) footer > div {
+    margin-inline: 0;
+    padding-inline-start: 2rem;
+  }
 }
