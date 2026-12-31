@@ -23,23 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'zh_CN',
   },
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  // 图标走 app/icon.svg 与 app/apple-icon.png 文件约定，Next 会自动带上 basePath
 }
 
 export const viewport: Viewport = {
@@ -59,7 +43,7 @@ export default function RootLayout({
     <html lang="zh-CN" className={`${geist.variable} ${jetbrains.variable} bg-background`}>
       <body className="flex min-h-dvh flex-col antialiased">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-12 md:px-8 md:py-16">{children}</main>
+        <main className="w-full flex-1">{children}</main>
         <SiteFooter />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

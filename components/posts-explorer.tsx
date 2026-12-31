@@ -12,7 +12,7 @@ export function PostsExplorer({ posts, tags }: { posts: Post[]; tags: Tag[] }) {
   const filtered = activeTag ? posts.filter((p) => p.tags.includes(activeTag)) : posts
 
   return (
-    <main className="flex min-w-0 max-w-3xl flex-col gap-9">
+    <main className="flex w-full min-w-0 flex-col gap-9">
       <header className="flex flex-col gap-3">
         <p className="font-mono text-xs text-muted-foreground">
           <span className="text-primary">{'$ '}</span>

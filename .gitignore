@@ -15,9 +15,4 @@ node_modules
 .next/
 out/
 .DS_Store
-
-# Rust / Tauri
-src-tauri/target/
-src-tauri/.cargo/
-src-tauri/bin/
-src-tauri/gen/
+*.tsbuildinfo

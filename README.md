@@ -9,7 +9,7 @@
 - **文章格式**：Markdown + frontmatter
 - **样式**：Tailwind CSS 4 (oklch 配色)
 - **图表**：Mermaid
-- **后台管理**：Tauri 2 桌面端（Rust + Axum）
+- **后台管理**：Flutter 3 桌面端（Windows / macOS / Linux）
 
 ## 项目结构
 
@@ -30,10 +30,8 @@
 ├── lib/                    # 工具函数
 ├── public/
 │   └── images/             # 图片资源
-├── admin/                  # Web 管理后台前端
-│   └── server.mjs          # Express API (旧版，已被 Rust 替代)
-└── src-tauri/              # Tauri 桌面管理工具
-    └── src/main.rs         # Rust + Axum 后端
+└── desktop/                # 桌面管理端源码（Flutter）
+    └── lib/src/            # 文章树、编辑器、站点配置、git 发布
 ```
 
 ## 文章格式
@@ -68,22 +66,27 @@ pnpm dev
 
 ## 桌面管理工具
 
-Tauri 桌面端用于管理文章和站点配置：
+Flutter 桌面端用于管理文章和站点配置，直接读写本仓库文件，发布时调用 `git`：
 
 ```bash
-cd src-tauri
-cargo tauri dev
+cd desktop
+flutter pub get
+flutter run -d windows   # 或 macos / linux
 ```
 
-release 编译：
+release 编译与产物：
 
 ```bash
-cargo build --release --manifest-path src-tauri/Cargo.toml
+cd desktop
+flutter build windows --release   # 或 flutter build macos --release
 ```
 
-产物：`src-tauri/target/release/blog-admin.exe`
+- Windows：`desktop/build/windows/x64/runner/Release/`
+- macOS：`desktop/build/macos/Build/Products/Release/Blog Admin.app`
 
-首次运行自动 clone 仓库到 exe 同目录的 `blog/` 子文件夹。
+仓库定位顺序：环境变量 `BLOG_REPO` → 上次选择的目录（`~/.blog_admin.json`）→ 当前目录向上查找 → 可执行文件向上查找；都失败时可在界面里手动选择仓库根目录。
+
+打 `v*` tag 会触发 [build-desktop.yml](.github/workflows/build-desktop.yml) 的 macOS / Windows 矩阵构建。
 
 ## License
 

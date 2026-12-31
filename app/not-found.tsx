@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col gap-4 py-16">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 py-16 md:px-8">
       <p className="font-mono text-sm text-muted-foreground">
         <span className="text-primary">{'$ '}</span>
         {'git checkout 404'}

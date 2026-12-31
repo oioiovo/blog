@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { CommitLog } from '@/components/commit-log'
 import { PostTree } from '@/components/post-tree'
 import { PostsExplorer } from '@/components/posts-explorer'
 import { buildPostTree, getAllPosts, getAllTags } from '@/lib/posts'
@@ -12,14 +11,24 @@ export const metadata: Metadata = {
 export default function PostsPage() {
   const allPosts = getAllPosts()
   const tags = getAllTags().map(([name, count]) => ({ name, count }))
+  const tree = buildPostTree(allPosts)
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-14">
-      <aside className="lg:sticky lg:top-24 lg:pl-0" aria-label="文章目录">
-        <PostTree root={buildPostTree(allPosts)} />
+    <div className="lg:pl-96">
+      <aside
+        data-rail
+        aria-label="文章目录"
+        className="hidden lg:fixed lg:bottom-0 lg:left-0 lg:top-14 lg:block lg:w-96 lg:border-r lg:border-border/70 lg:bg-card/40"
+      >
+        <PostTree root={tree} docked />
       </aside>
 
-      <PostsExplorer posts={allPosts} tags={tags} />
+      <div className="min-w-0 flex-1 px-5 py-12 md:px-8 md:py-16">
+        <div className="mx-auto mb-8 w-full max-w-3xl lg:hidden">
+          <PostTree root={tree} />
+        </div>
+        <PostsExplorer posts={allPosts} tags={tags} />
+      </div>
     </div>
   )
 }

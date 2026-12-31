@@ -1,0 +1,69 @@
+name: Build Desktop App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: blog-admin-windows
+            archive: blog-admin-windows.zip
+          - os: macos-latest
+            artifact: blog-admin-macos
+            archive: blog-admin-macos.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: desktop
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: desktop
+        run: flutter analyze
+
+      - name: Test
+        working-directory: desktop
+        run: flutter test
+
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        working-directory: desktop
+        run: flutter build windows --release
+
+      - name: Build (macOS)
+        if: runner.os == 'macOS'
+        working-directory: desktop
+        run: flutter build macos --release
+
+      - name: Archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path 'desktop/build/windows/x64/runner/Release/*' -DestinationPath 'blog-admin-windows.zip'
+
+      # 本地构建未做签名与公证，产物仅供自用
+      - name: Archive (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --sequesterRsrc --keepParent 'desktop/build/macos/Build/Products/Release/Blog Admin.app' 'blog-admin-macos.zip'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.archive }}
+          if-no-files-found: error
