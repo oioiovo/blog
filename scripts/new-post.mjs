@@ -2,12 +2,13 @@
 /**
  * 用法：pnpm new-post "文章标题" [dir]
  * 例：pnpm new-post "我的新文章" frontend/react
- * 注意：slug 用于 URL，建议手动改成英文短横线（如 my-first-post）
  */
+import { randomInt } from 'node:crypto'
+import matter from 'gray-matter'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const title = process.argv[2]
+const title = process.argv[2]?.trim()
 const dir = process.argv[3] ?? 'notes'
 
 if (!title) {
@@ -15,32 +16,38 @@ if (!title) {
   process.exit(1)
 }
 
-// 英文标题自动转 slug，中文标题用日期兜底
-let slug = title
-  .toLowerCase()
-  .replace(/[^\w\s-]/g, '')
-  .trim()
-  .replace(/\s+/g, '-')
-
-if (!slug) {
-  slug = `post-${new Date().toISOString().slice(0, 10)}`
+const posts = path.join(process.cwd(), 'content', 'posts')
+const used = new Set()
+function collectIds(folder) {
+  for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+    const file = path.join(folder, entry.name)
+    if (entry.isDirectory()) collectIds(file)
+    if (!entry.isFile() || !entry.name.endsWith('.md')) continue
+    const base = path.basename(entry.name, '.md').toLowerCase()
+    const { data } = matter(fs.readFileSync(file, 'utf8'))
+    used.add(base)
+    used.add(String(data.slug || base.replace(/\s+/g, '-')).toLowerCase())
+  }
 }
+
+fs.mkdirSync(posts, { recursive: true })
+collectIds(posts)
+const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789'
+let slug
+do {
+  slug = Array.from({ length: 12 }, () => alphabet[randomInt(alphabet.length)]).join('')
+} while (used.has(slug))
 
 const today = new Date().toISOString().slice(0, 10)
-const filename = path.join(process.cwd(), 'content', 'posts', `${slug}.md`)
-
-if (fs.existsSync(filename)) {
-  console.error(`已存在：${filename}`)
-  process.exit(1)
-}
+const filename = path.join(posts, `${slug}.md`)
 
 const template = `---
-slug: ${slug}
-title: ${title}
+slug: ${JSON.stringify(slug)}
+title: ${JSON.stringify(title)}
 summary: 一句话摘要，显示在列表和首页。
 date: ${today}
 tags: []
-dir: ${dir}
+dir: ${JSON.stringify(dir)}
 ---
 
 在这里开始写。
@@ -50,7 +57,6 @@ dir: ${dir}
 正文。
 `
 
-fs.writeFileSync(filename, template)
+fs.writeFileSync(filename, template, { flag: 'wx' })
 console.log(`已创建：${filename}`)
-console.log('提示：如果 slug 是中文或日期，请手动改成英文短横线（如 my-first-post）')
 console.log('编辑后 push 即可发布。')

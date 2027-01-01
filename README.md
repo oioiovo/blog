@@ -43,7 +43,7 @@
 ```markdown
 ---
 title: 文章标题
-slug: ascii-slug-for-url
+slug: "a7k9m2x8p4bn"
 summary: 摘要
 date: 2026-10-15
 tags: [tag1, tag2]
@@ -53,7 +53,7 @@ dir: android/framework
 正文内容...
 ```
 
-- `slug`：ASCII 字符，用于 URL（GitHub Pages 不支持中文文件名）
+- `slug`：新文章自动生成 12 位随机 ID，用作文件名和 URL 标识。旧文章保持原标识
 - `summary`：显示在文章列表和 meta description
 - `dir`：所属分类，驱动侧边栏分类树；缺省时回退到文件所在目录。文章文件平铺在 `content/posts/` 下，分类只由该字段表达，与文件位置解耦
 
@@ -72,7 +72,7 @@ pnpm build        # 静态导出到 out/
 
 ## 桌面管理工具
 
-桌面管理工具已迁至 [oioiovo/blog-tool](https://github.com/oioiovo/blog-tool)。启动应用后选择本仓库根目录，或将环境变量 `BLOG_REPO` 指向该目录。
+桌面管理工具已迁至 [oioiovo/blog-tool](https://github.com/oioiovo/blog-tool)。首次启动会自动将本仓库克隆到应用数据目录，后续启动自动同步。上传草稿或发布前，请在应用中连接 GitHub。
 
 工具支持本地版本、跨设备草稿和选择性发布。推送至本仓库的 `main` 分支会触发 GitHub Pages 部署。公开仓库的 `drafts` 分支也公开可见。
 

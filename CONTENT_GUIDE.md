@@ -50,13 +50,13 @@ pnpm new-post "文章标题" [目录]
 
 ### 方式二：直接在 Obsidian / VS Code 里建文件
 
-在 `content/posts/` 下新建 `.md` 文件，文件名就是 URL slug（如 `my-first-post.md`）。
+新建或导入文章时，桌面工具和命令行脚本都会生成 12 位小写字母与数字组成的随机 ID，同时用作文件名和 URL slug。已有文章保留原链接。手动创建时请使用唯一标识并加引号，避免纯数字被解析成数值。
 
 ### 文件格式
 
 ```markdown
 ---
-slug: my-first-post
+slug: "a7k9m2x8p4bn"
 title: 文章标题
 summary: 一句话摘要，显示在列表和首页
 date: 2026-10-12
