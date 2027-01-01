@@ -11,8 +11,8 @@ export function PostTree({ root, docked = false }: { root: TreeDir; docked?: boo
     <div
       className={
         docked
-          ? 'flex h-full min-h-0 flex-col overflow-hidden bg-card/40 font-mono text-sm'
-          : 'flex max-h-[calc(100vh-7rem)] flex-col overflow-hidden rounded-xl border border-border/80 bg-card/80 font-mono text-sm shadow-sm'
+          ? 'flex h-full min-h-0 flex-col overflow-hidden bg-card/40 font-mono text-sm [contain:paint]'
+          : 'flex max-h-[calc(100vh-7rem)] flex-col overflow-hidden rounded-xl border border-border/80 bg-card/80 font-mono text-sm shadow-sm [contain:paint]'
       }
     >
       <div
