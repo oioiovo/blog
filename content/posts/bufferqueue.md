@@ -10,7 +10,31 @@ BufferQueue是Android用来在不同生产端和消费端之间传输图形缓�
 
 ## 状态图
 
-![image](/images/posts/bufferqueue/001-eda2d1a4.svg)
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Unused: 初始创建(所有Slot默认)
+    Unused --> Free: BQCore.adjustAvailableSlots(+δ)
+    Free --> Unused: BQCore.adjustAvailableSlots(-δ)
+    Free --> Dequeued: Producer.dequeueBuffer()
+    Dequeued --> Queued: Producer.queueBuffer()
+    Queued --> Acquired: Consumer.acquireBuffer()
+    Acquired --> Free: Consumer.releaseBuffer()
+    Queued --> Free: 帧丢弃(drop old frame)
+
+    note left of Unused
+        原始未使用池
+        mUnusedSlots
+    end note
+    note left of Free
+        空闲可用池
+        mFreeSlots/mFreeBuffers
+    end note
+    note right of Queued
+        待消费帧队列
+        mQueue
+    end note
+```
 
 ## [BufferQueueCore](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/native/libs/gui/include/gui/BufferQueueCore.h;drc=61197364367c9e404c7da6900658f1b16c42d0da;bpv=1;bpt=1;l=54?gsn=BufferQueueCore&gs=KYTHE%3A%2F%2Fkythe%3A%2F%2Fandroid.googlesource.com%2Fplatform%2Fsuperproject%2Fmain%2F%2Fmain%3Flang%3Dc%252B%252B%3Fpath%3Dframeworks%2Fnative%2Flibs%2Fgui%2Finclude%2Fgui%2FBufferQueueCore.h%23BufferQueueCore%253Aandroid%2523c%2523oF3E%2524Ptlv6F)
 

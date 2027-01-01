@@ -23,7 +23,33 @@ Android Service子类，用于方便的处理后台任务。**自Android 11 / AP
 
 ### 流程图
 
-![image](/images/posts/intentservice/001-c2f9246e.svg)
+```mermaid
+flowchart TD
+    A[客户端调用 startService Intent] --> B{IntentService 是否已创建}
+    B -->|未创建| C[创建 IntentService 实例]
+    B -->|已创建| H[回调 onStartCommand]
+    C --> D[回调 onCreate]
+    D --> E[创建 HandlerThread 工作线程]
+    E --> F[启动 HandlerThread]
+    F --> G["创建 ServiceHandler<br/>绑定工作线程 Looper"]
+    G --> H
+    H --> I[调用 onStart]
+    I --> J[封装 Intent 和 startId 为 Message]
+    J --> K[Message 发送到 ServiceHandler]
+    K --> L[Intent 进入工作线程消息队列]
+    L --> M{队列中是否有待处理任务}
+    M -->|有| N[ServiceHandler 取出一个 Message]
+    N --> O[在子线程调用 onHandleIntent Intent]
+    O --> P["执行具体耗时任务<br/>网络请求 / 文件读写 / 数据同步等"]
+    P --> Q[任务执行完成]
+    Q --> R[调用 stopSelf startId]
+    R --> S{是否还有更新的 startId 或待处理任务}
+    S -->|有| M
+    S -->|没有| T[停止 IntentService]
+    T --> U[回调 onDestroy]
+    U --> V[退出 HandlerThread / 清理资源]
+    M -->|没有| T
+```
 
 ### 使用示例：
 

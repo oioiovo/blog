@@ -49,7 +49,44 @@ flowchart TB
 
 类关系 (C++)
 
-![image](/images/posts/binder-deep-dive/001-13655147.svg)
+```mermaid
+classDiagram
+    class IBinder {
+        +transact(code, data, reply, flags)
+        +linkToDeath(...)
+        +getInterfaceDescriptor()
+    }
+    class BBinder {
+        +onTransact(code, data, reply, flags)
+        +setExtension()
+    }
+    class BpBinder {
+        -ObjectManager
+        +transact(...)
+    }
+    class ProcessState {
+        +startThreadPool()
+        +getStrongProxyForHandle()
+    }
+    class IPCThreadState {
+        +transact(handle, code, data, reply, flags)
+        +joinThreadPool()
+    }
+    class Parcel {
+        +writeInt32()
+        +readStrongBinder()
+    }
+    class IServiceManager {
+        <<interface>>
+    }
+    IBinder <|-- BBinder
+    IBinder <|-- BpBinder
+    ProcessState --> IPCThreadState
+    BpBinder --> ProcessState
+    BBinder --> Parcel
+    IServiceManager <|.. BBinder
+    IServiceManager <|.. BpBinder
+```
 
 核心流程
 
@@ -101,7 +138,33 @@ sequenceDiagram
 
 ### 4. 远程方法调用
 
-![image](/images/posts/binder-deep-dive/002-feccdc96.svg)
+```mermaid
+sequenceDiagram
+    participant App as ClientApp
+    participant Bp as Bp#60;Interface#62;
+    participant Client as Client IPCThreadState
+    participant Driver as Binder Driver
+    participant Server as Server IPCThreadState
+    participant Bn as Bn#60;Interface#62;/BBinder
+    participant Parcel
+
+    App->>Bp: interfaceCall(args)
+    Bp->>Parcel: writeInterfaceToken()
+    Bp->>Client: transact(handle, code, data, reply, flags)
+    Client->>Driver: BC_TRANSACTION
+    Driver-->>Client: (if ONEWAY) BC_FREE_BUFFER and return
+    Driver->>Server: BR_TRANSACTION (wake binder thread)
+    Server->>Bn: onTransact(code, data, reply)
+    alt synchronous
+        Bn-->>Server: status
+        Server->>Driver: BC_REPLY(reply)
+        Driver-->>Client: BR_REPLY
+        Client-->>Bp: reply Parcel
+        Bp-->>App: return value / status_t
+    else oneway
+        Bn-->>Driver: async complete (no reply)
+    end
+```
 
 要点：
 
@@ -169,7 +232,19 @@ sequenceDiagram
 
 时序图：onTransact 调用栈
 
-![image](/images/posts/binder-deep-dive/003-34cb4971.svg)
+```mermaid
+sequenceDiagram
+    participant Bn as BnInterface::onTransact
+    participant Binder as BBinder::transact
+    participant IPC as IPCThreadState::executeCommand
+    participant Driver
+
+    Bn->>Binder: onTransact(code, data, reply)
+    Binder-->>IPC: status_t
+    IPC->>Driver: BC_REPLY/BC_FREE_BUFFER
+    Driver-->>IPC: BR_TRANSACTION_COMPLETE
+    IPC-->>Bn: command loop continues
+```
 
 Java 层桥接
 
