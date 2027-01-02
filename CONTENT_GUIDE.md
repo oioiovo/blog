@@ -58,7 +58,6 @@ pnpm new-post "文章标题" [目录]
 ---
 slug: "a7k9m2x8p4bn"
 title: 文章标题
-summary: 一句话摘要，显示在列表和首页
 date: 2026-10-12
 tags: [React, Next.js]
 dir: frontend/react
@@ -86,10 +85,11 @@ dir: frontend/react
 |---|---|---|
 | `slug` | 是 | URL 标识，和文件名一致 |
 | `title` | 是 | 文章标题 |
-| `summary` | 是 | 一句话摘要 |
 | `date` | 是 | YYYY-MM-DD |
 | `tags` | 否 | 标签数组 |
 | `dir` | 是 | 目录路径，决定左侧树位置 |
+
+网站自动从正文提取前 100 个字符作为摘要，跳过标题、目录、代码块和图片，不写回文章。
 
 ### 支持的 Markdown 语法
 
@@ -132,3 +132,9 @@ git push
 GitHub Actions 自动 build + 部署，约 1-2 分钟后线上 https://oioiovo.github.io/blog/ 更新。
 
 查看部署状态：https://github.com/oioiovo/blog/actions
+
+## 隐藏文章
+
+在文章开头的 YAML 中添加 `hidden: true`，或在管理工具的「文章操作」中选择「在博客中隐藏」并保存。发布部署后，文章会从列表、标签和搜索结果中移除，原链接也不再生成页面。删除该字段并重新发布即可恢复，文章 ID 不变。
+
+隐藏只影响网站展示。公开仓库的源码、提交历史和已发布的图片仍然可访问，请勿用它存放敏感信息。

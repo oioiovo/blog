@@ -1,7 +1,6 @@
 ---
 slug: blastbufferqueue
 title: "BLASTBufferQueue"
-summary: "BLASTBufferQueue是一个完全运行在APP进程（生产端和消费端都在RenderThread）的一个特殊的BufferQueue（…"
 date: 2026-03-13
 tags: [Android, 显示系统]
 dir: android/framework

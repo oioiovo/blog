@@ -1,7 +1,6 @@
 ---
 slug: android-configuration
 title: "Configuration"
-summary: "Configuration是Android 系统中，当前的设备配置，其可以影响应用的一些行为（例如，资源检索）"
 date: 2026-03-23
 tags: [Android, Configuration]
 dir: android/framework

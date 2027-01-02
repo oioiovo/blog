@@ -1,7 +1,6 @@
 ---
 slug: idea-notes
 title: "idea"
-summary: "旅行、自驾、地图、社交软件"
 date: 2026-04-02
 tags: [随笔]
 dir: notes

@@ -1,7 +1,6 @@
 ---
 slug: android-stability-guide
 title: "Android 稳定性分析手册"
-summary: "Native Exception（NE）指在Android应用的Native层（C/C++代码）发生的严重错误，常见形式为SIGSEGV（段…"
 date: 2025-06-25
 tags: [Android, 稳定性]
 dir: android/framework

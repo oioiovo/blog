@@ -1,7 +1,6 @@
 ---
 slug: android-binder-mechanism
 title: "Android Binder机制"
-summary: "Binder机制是一种IPC（跨进程通信）方式，其在Android中被广泛运用。framework曾通过Binder进行跨进程调用，应用层则…"
 date: 2023-03-25
 tags: [Android, Binder]
 dir: android/framework

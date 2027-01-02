@@ -1,7 +1,6 @@
 ---
 slug: android-notes-wip
 title: "Android 笔记（更新ing）"
-summary: "本文基于AOSP Android 13 (T)"
 date: 2023-09-20
 tags: [Android, AOSP]
 dir: android/framework

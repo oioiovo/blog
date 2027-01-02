@@ -26,6 +26,7 @@ test('同名文章获得独立 ID 并保留已有内容', (t) => {
     assert.match(data.slug, /^[a-z0-9]{12}$/)
     assert.equal(file, data.slug + '.md')
     assert.equal(data.title, title)
+    assert.equal(data.summary, undefined)
     assert.equal(data.dir, 'android/framework')
   }
   assert.equal(fs.readFileSync(old, 'utf8'), '---\nslug: legacy\n---\nbody')

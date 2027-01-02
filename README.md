@@ -44,7 +44,6 @@
 ---
 title: 文章标题
 slug: "a7k9m2x8p4bn"
-summary: 摘要
 date: 2026-10-15
 tags: [tag1, tag2]
 dir: android/framework
@@ -54,7 +53,7 @@ dir: android/framework
 ```
 
 - `slug`：新文章自动生成 12 位随机 ID，用作文件名和 URL 标识。旧文章保持原标识
-- `summary`：显示在文章列表和 meta description
+- 网站自动提取正文前 100 个字符作为摘要，用于首页、搜索和分享描述
 - `dir`：所属分类，驱动侧边栏分类树；缺省时回退到文件所在目录。文章文件平铺在 `content/posts/` 下，分类只由该字段表达，与文件位置解耦
 
 ## 本地开发

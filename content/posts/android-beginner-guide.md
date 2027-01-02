@@ -1,7 +1,6 @@
 ---
 slug: android-beginner-guide
 title: "Android 新手指南"
-summary: "1. git环境配置"
 date: 2023-12-25
 tags: [Android]
 dir: android/framework

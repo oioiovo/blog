@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { postSummary } from './post-summary'
 import { getReadingMinutes, getShortHash, extractToc, type TocHeading } from './posts-utils'
 
 export type Post = {
@@ -47,9 +48,10 @@ function findAllMdFiles(dir: string): string[] {
   return results
 }
 
-function parsePost(filepath: string): Post {
+function parsePost(filepath: string): Post | null {
   const raw = fs.readFileSync(filepath, 'utf8')
   const { data, content } = matter(raw)
+  if (String(data.hidden).trim().toLowerCase() === 'true') return null
   // slug: use frontmatter slug if set, otherwise derive from filename (ASCII fallback)
   const fileSlug = path.basename(filepath).replace(/\.md$/, '')
   const slug = data.slug || fileSlug.toLowerCase().replace(/\s+/g, '-')
@@ -58,7 +60,7 @@ function parsePost(filepath: string): Post {
   return {
     slug,
     title: data.title ?? fileSlug,
-    summary: data.summary ?? '',
+    summary: postSummary(content),
     date: data.date ? new Date(data.date).toISOString().slice(0, 10) : '',
     tags: data.tags ?? [],
     dir: data.dir ?? (rel === '.' ? '' : rel),
@@ -68,7 +70,10 @@ function parsePost(filepath: string): Post {
 
 export function getAllPosts(): Post[] {
   const files = findAllMdFiles(POSTS_DIR)
-  return files.map(parsePost).sort((a, b) => b.date.localeCompare(a.date))
+  return files
+    .map(parsePost)
+    .filter((post): post is Post => post !== null)
+    .sort((a, b) => b.date.localeCompare(a.date))
 }
 
 export function getPostBySlug(slug: string): Post | undefined {

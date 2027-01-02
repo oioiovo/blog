@@ -1,7 +1,6 @@
 ---
 slug: viewrootimpl
 title: "ViewRootImpl"
-summary: "VRI是Android 应用绘制树的根，所有的测量、布局、绘制流程都从这里开始。这个类简直是一坨屎山，所以我们安装流程分析学习"
 date: 2026-03-17
 tags: [Android, 显示系统]
 dir: android/framework

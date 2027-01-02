@@ -1,7 +1,6 @@
 ---
 slug: restful-api-spec
 title: "RESTful API 接口文档"
-summary: "- 文档名称: - 版本: - 发布日期: - 作者:"
 date: 2025-08-07
 tags: [API, 规范]
 dir: ai

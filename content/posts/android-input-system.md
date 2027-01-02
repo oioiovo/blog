@@ -1,7 +1,6 @@
 ---
 slug: android-input-system
 title: "Input 系统"
-summary: "InputManager是系统事件处理系统的核心。他包含一下4个组件："
 date: 2024-03-10
 tags: [Android, Input]
 dir: android/framework

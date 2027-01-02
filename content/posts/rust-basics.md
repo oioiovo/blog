@@ -1,7 +1,6 @@
 ---
 slug: rust-basics
 title: "Rust 基础"
-summary: "Rust 是一门编译型语言，不需要GC。通过引入所有权和生命周期来处理资源回收，号称是内存安全的。"
 date: 2025-02-21
 tags: [Rust]
 dir: tools/rust

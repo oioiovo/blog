@@ -1,7 +1,6 @@
 ---
 slug: bufferqueue
 title: "BufferQueue"
-summary: "BufferQueue是Android用来在不同生产端和消费端之间传输图形缓冲区数据的一个生产消费者模型。其核心通过mSlots管理一个bu…"
 date: 2026-03-11
 tags: [Android, 显示系统]
 dir: android/framework

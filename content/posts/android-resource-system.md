@@ -1,7 +1,6 @@
 ---
 slug: android-resource-system
 title: "Android 资源系统"
-summary: "Android 的资源系统是用于管理一系列drawable、layout、string等res系统资源或应用自身资源。负责资源的运行时加载、…"
 date: 2024-05-02
 tags: [Android, 资源]
 dir: android/framework

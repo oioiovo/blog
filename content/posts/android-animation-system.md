@@ -1,7 +1,6 @@
 ---
 slug: android-animation-system
 title: "Android 动画系统"
-summary: "Android的动画系统，其实现于一个叫做Choreographer的东西紧密相关，这个Choreographer的作用，主要是用于在底层出…"
 date: 2023-12-02
 tags: [Android, 动画]
 dir: android/framework

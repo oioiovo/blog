@@ -1,7 +1,6 @@
 ---
 slug: java-exception
 title: "Java Exception"
-summary: "异常处理是Java编程中非常重要的一部分，它帮助开发者在程序运行时检测和处理错误或意外情况，从而避免程序崩溃或出现不可预测的行为。Java的…"
 date: 2025-08-24
 tags: [Java]
 dir: android/framework

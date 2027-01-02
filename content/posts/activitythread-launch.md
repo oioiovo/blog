@@ -1,7 +1,6 @@
 ---
 slug: activitythread-launch
 title: "ActivityThread启动流程"
-summary: "ActivityThread是Android中每个APP最开始执行的地方，这里有Java的main入口。"
 date: 2023-09-22
 tags: [Android, AMS]
 dir: android/framework

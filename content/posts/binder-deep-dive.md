@@ -1,7 +1,6 @@
 ---
 slug: binder-deep-dive
 title: "Binder"
-summary: "面向 AOSP/Android 平台系统工程师的 Binder 深度解析，涵盖概念、架构、核心流程、关键类、调度机制与常见扩展特性。文中引用…"
 date: 2026-07-17
 tags: [Android, Binder]
 dir: android/framework

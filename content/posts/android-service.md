@@ -1,7 +1,6 @@
 ---
 slug: android-service
 title: "Service"
-summary: "适配 API 34 ~ API 36，内容均参考 Android 官方文档，附带原文链接 语言：Kotlin；场景兼容 Compose 单 …"
 date: 2026-07-20
 tags: [Android, 四大组件]
 dir: android/framework

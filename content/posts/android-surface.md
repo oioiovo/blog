@@ -1,7 +1,6 @@
 ---
 slug: android-surface
 title: "Surface"
-summary: "在Android 的图形系统中，App和系统显示模块的关系可以大致理解为一个生产消费者模型。buffer就是他们之间传输数据的一个介质。Su…"
 date: 2026-03-09
 tags: [Android, 显示系统]
 dir: android/framework

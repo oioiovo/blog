@@ -1,7 +1,6 @@
 ---
 slug: display-common-knowledge
 title: "显示公共知识"
-summary: "在整个Android 系统中，屏幕可以看作是一个二维坐标轴。其原点（0, 0）永远在当前屏幕左上角（具体位置和屏幕当前的方向有关）。x轴从原…"
 date: 2026-03-19
 tags: [Android, 显示系统]
 dir: android/framework

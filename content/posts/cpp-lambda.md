@@ -1,7 +1,6 @@
 ---
 slug: cpp-lambda
 title: "Lambda 表达式"
-summary: "Lambda表达式（也称为匿名函数）在C++中是一种轻量级的、内联定义的函数对象。它们可以在创建时捕获外部变量，并且可以作为参数传递给其他函…"
 date: 2026-03-16
 tags: [C++]
 dir: android/framework

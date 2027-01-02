@@ -1,7 +1,6 @@
 ---
 slug: repo-ai-memory-system
 title: "Repo AI Memory System"
-summary: "在设计一个长期运行的 AI Agent 系统时，Agent 需要看护某个代码仓库，并持续接受用户提出的任务，例如："
 date: 2026-07-21
 tags: [AI, 工程实践]
 dir: ai

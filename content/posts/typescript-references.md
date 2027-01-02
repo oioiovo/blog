@@ -1,7 +1,6 @@
 ---
 slug: typescript-references
 title: "参考文档"
-summary: "TypeScript 基础 → tsconfig/编译器 → 类型声明/发布 → Node 包与 exports → 构建/运行工具 → m…"
 date: 2026-08-04
 tags: [TypeScript]
 dir: frontend/typescript

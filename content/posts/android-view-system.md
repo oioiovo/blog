@@ -1,7 +1,6 @@
 ---
 slug: android-view-system
 title: "Android View体系"
-summary: "Android 中，你所看见的界面都是有一个个View组成。"
 date: 2022-08-25
 tags: [Android, View]
 dir: android/framework

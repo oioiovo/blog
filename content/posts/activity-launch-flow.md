@@ -1,7 +1,6 @@
 ---
 slug: activity-launch-flow
 title: "Activity - 启动（TODO）"
-summary: "Activity是Android 四大组件之一，也是负责和用户进行交互的一个重要视图组件。Activity需要通过AMS、ATMS进行启动和…"
 date: 2023-11-06
 tags: [Android, AMS]
 dir: android/framework

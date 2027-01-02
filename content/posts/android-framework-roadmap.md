@@ -1,7 +1,6 @@
 ---
 slug: android-framework-roadmap
 title: "Framework 学习路径"
-summary: "Framework 开发这个说法，通常指的是 Android Framework 开发，也就是 Android 系统层、系统服务、Binde…"
 date: 2026-07-20
 tags: [Android, Framework, 职业发展]
 dir: android/framework

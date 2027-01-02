@@ -1,7 +1,6 @@
 ---
 slug: background-restrictions
 title: "后台限制"
-summary: "1. 后台 Service 限制 2. 前台服务 Foreground Service 限制 3. 广播 Broadcast 限制 4. 定…"
 date: 2026-07-20
 tags: [Android, 后台任务]
 dir: android/framework

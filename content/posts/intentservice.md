@@ -1,7 +1,6 @@
 ---
 slug: intentservice
 title: "IntentService"
-summary: "Android Service子类，用于方便的处理后台任务。自Android 11 / API 30被废弃，转而推荐使用WorkManage…"
 date: 2026-07-20
 tags: [Android, 后台任务]
 dir: android/framework

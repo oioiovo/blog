@@ -1,7 +1,6 @@
 ---
 slug: spring-boot-notes
 title: "Spring Boot 学习笔记"
-summary: "Spring Boot 是一个可以让你简单快速的搭建Spring项目的框架。"
 date: 2021-08-12
 tags: [Spring, Java]
 dir: backend

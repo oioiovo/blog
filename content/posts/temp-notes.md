@@ -1,7 +1,6 @@
 ---
 slug: temp-notes
 title: "TEMP"
-summary: "性能优化（包体积、启动速度等）"
 date: 2026-04-01
 tags: [随笔]
 dir: notes

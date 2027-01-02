@@ -1,7 +1,6 @@
 ---
 slug: spring-boot-autoconfig
 title: "Spring boot 自动配置实现原理 (一)"
-summary: "在我们使用 Spring Boot 时候，我们可以明显感受到，相比与 Spring ，Spring Boot 不论是在使用 Spring M…"
 date: 2022-03-18
 tags: [Spring, Java]
 dir: backend

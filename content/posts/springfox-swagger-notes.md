@@ -1,7 +1,6 @@
 ---
 slug: springfox-swagger-notes
 title: "Springfox swagger 学习笔记"
-summary: "Swagger 是一套API接口的开源规范。使用 Swagger 后端程序员可以很方便的自动生成前后端接口。而无需再每次更新接口时，去改变文…"
 date: 2021-08-14
 tags: [Spring, Swagger]
 dir: backend

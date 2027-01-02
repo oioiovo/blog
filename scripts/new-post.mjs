@@ -44,7 +44,6 @@ const filename = path.join(posts, `${slug}.md`)
 const template = `---
 slug: ${JSON.stringify(slug)}
 title: ${JSON.stringify(title)}
-summary: 一句话摘要，显示在列表和首页。
 date: ${today}
 tags: []
 dir: ${JSON.stringify(dir)}
